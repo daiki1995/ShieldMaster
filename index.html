@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バリア・マスター (Shield Master)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        
+        <div id="hud">
+            <div class="bar-container">
+                <div class="bar-label" id="hpLabel">HP: 100/100</div>
+                <div class="bar">
+                    <div class="bar-fill" id="healthBar" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="bar-container">
+                <div class="bar-label" id="enLabel">EN: 100/100</div>
+                <div class="bar">
+                    <div class="bar-fill" id="energyBar" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="score-container">
+                <div class="score-label" id="scoreLabel">スコア: 0</div>
+                <div class="distance-label" id="distanceLabel">距離: 0m</div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <h3>操作方法</h3>
+            <div>← →: 移動</div>
+            <div>Space: ジャンプ (2段可)</div>
+            <div>Shift: バリア展開/反射</div>
+            <div>Ctrl+矢印: プラットフォーム</div>
+            <div>D: バリア・ブースト</div>
+            <p><strong>目標:</strong> できるだけ遠くまで進んでスコアを稼ごう！</p>
+        </div>
+
+        <div id="gameOver">
+            <h2>GAME OVER</h2>
+            <p id="gameOverText">HPが0になりました</p>
+            <div class="final-score">
+                <p>最終スコア: <span id="finalScore">0</span></p>
+                <p>到達距離: <span id="finalDistance">0m</span></p>
+            </div>
+            <button onclick="location.reload()">再挑戦</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

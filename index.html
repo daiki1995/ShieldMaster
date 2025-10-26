@@ -32,7 +32,7 @@
         <div id="controls">
             <h3>操作方法</h3>
             <div>← →: 移動</div>
-            <div>Space: ジャンプ (2段可)</div>
+            <div>Space / ↑: ジャンプ (2段可)</div>
             <div>Shift: バリア展開/反射</div>
             <div>Ctrl+矢印: プラットフォーム</div>
             <div>D: バリア・ブースト</div>
@@ -46,7 +46,10 @@
                 <p>最終スコア: <span id="finalScore">0</span></p>
                 <p>到達距離: <span id="finalDistance">0m</span></p>
             </div>
-            <button onclick="location.reload()">再挑戦</button>
+            <div class="restart-controls">
+                <button onclick="restartGame()">再挑戦</button>
+                <p class="restart-hint">または R キー / Enter キーでリスタート</p>
+            </div>
         </div>
     </div>
 

@@ -44,6 +44,13 @@ const FRICTION = 0.8;
 const keys = {};
 document.addEventListener('keydown', (e) => {
     keys[e.key] = true;
+    
+    // ゲームオーバー時のリスタート
+    if (gameState === 'gameover' && (e.key === 'r' || e.key === 'R' || e.key === 'Enter')) {
+        restartGame();
+        return;
+    }
+    
     handleKeyPress(e);
 });
 document.addEventListener('keyup', (e) => {
@@ -521,18 +528,85 @@ function checkCollision(a, b) {
            a.y + a.height > b.y;
 }
 
+// ゲームオーバー
+function gameOver() {
+    gameState = 'gameover';
+    
+    // 最終スコアをHTMLに表示
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalDistance').textContent = distanceTraveled + 'm';
+    document.getElementById('gameOver').style.display = 'block';
+}
+
+// ゲームリスタート機能
+function restartGame() {
+    // ゲーム状態をリセット
+    gameState = 'playing';
+    cameraX = 0;
+    frameCount = 0;
+    score = 0;
+    distanceTraveled = 0;
+    
+    // ヒーローをリセット
+    hero.x = 100;
+    hero.y = 300;
+    hero.vx = 0;
+    hero.vy = 0;
+    hero.onGround = false;
+    hero.jumpCount = 0;
+    hero.hp = hero.maxHp;
+    hero.energy = hero.maxEnergy;
+    hero.isShielding = false;
+    hero.shieldStartTime = 0;
+    hero.isBoosting = false;
+    hero.boostTime = 0;
+    hero.invulnerable = false;
+    
+    // プラットフォームをリセット
+    platforms.length = 0;
+    platforms.push(
+        { x: 0, y: 500, width: 2000, height: 40 },
+        { x: 300, y: 400, width: 200, height: 20 },
+        { x: 600, y: 300, width: 150, height: 20 },
+        { x: 900, y: 400, width: 200, height: 20 },
+        { x: 1200, y: 350, width: 180, height: 20 },
+        { x: 1500, y: 450, width: 250, height: 20 }
+    );
+    lastPlatformX = 1750;
+    
+    // バリアプラットフォームをクリア
+    barrierPlatforms.length = 0;
+    
+    // 敵と弾をクリア
+    enemies.length = 0;
+    projectiles.length = 0;
+    
+    // 初期敵を再スポーン
+    spawnEnemies();
+    
+    // ゲームオーバー画面を隠す
+    document.getElementById('gameOver').style.display = 'none';
+}
+
 // HUD更新
 function updateHUD() {
     const hpPercent = (hero.hp / hero.maxHp) * 100;
     const enPercent = (hero.energy / hero.maxEnergy) * 100;
 
-    // HPゲージの描画
-    drawHPGauge();
+    // DOM要素が存在する場合のみ更新
+    const healthBar = document.getElementById('healthBar');
+    const energyBar = document.getElementById('energyBar');
+    const hpLabel = document.getElementById('hpLabel');
+    const enLabel = document.getElementById('enLabel');
+    const scoreLabel = document.getElementById('scoreLabel');
+    const distanceLabel = document.getElementById('distanceLabel');
     
-    document.getElementById('healthBar').style.width = hpPercent + '%';
-    document.getElementById('energyBar').style.width = enPercent + '%';
-    document.getElementById('hpLabel').textContent = `HP: ${Math.floor(hero.hp)}/${hero.maxHp}`;
-    document.getElementById('enLabel').textContent = `EN: ${Math.floor(hero.energy)}/${hero.maxEnergy}`;
+    if (healthBar) healthBar.style.width = hpPercent + '%';
+    if (energyBar) energyBar.style.width = enPercent + '%';
+    if (hpLabel) hpLabel.textContent = `HP: ${Math.floor(hero.hp)}/${hero.maxHp}`;
+    if (enLabel) enLabel.textContent = `EN: ${Math.floor(hero.energy)}/${hero.maxEnergy}`;
+    if (scoreLabel) scoreLabel.textContent = `スコア: ${score}`;
+    if (distanceLabel) distanceLabel.textContent = `距離: ${distanceTraveled}m`;
 }
 
 // HPゲージ描画関数
@@ -766,12 +840,75 @@ function drawHero() {
 // ゲームオーバー
 function gameOver() {
     gameState = 'gameover';
+    
+    // 最終スコアをHTMLに表示
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalDistance').textContent = distanceTraveled + 'm';
     document.getElementById('gameOver').style.display = 'block';
 }
 
+// ゲームリスタート機能
+function restartGame() {
+    // ゲーム状態をリセット
+    gameState = 'playing';
+    cameraX = 0;
+    frameCount = 0;
+    score = 0;
+    distanceTraveled = 0;
+    
+    // ヒーローをリセット
+    hero.x = 100;
+    hero.y = 300;
+    hero.vx = 0;
+    hero.vy = 0;
+    hero.onGround = false;
+    hero.jumpCount = 0;
+    hero.hp = hero.maxHp;
+    hero.energy = hero.maxEnergy;
+    hero.isShielding = false;
+    hero.shieldStartTime = 0;
+    hero.isBoosting = false;
+    hero.boostTime = 0;
+    hero.invulnerable = false;
+    
+    // プラットフォームをリセット
+    platforms.length = 0;
+    platforms.push(
+        { x: 0, y: 500, width: 2000, height: 40 },
+        { x: 300, y: 400, width: 200, height: 20 },
+        { x: 600, y: 300, width: 150, height: 20 },
+        { x: 900, y: 400, width: 200, height: 20 },
+        { x: 1200, y: 350, width: 180, height: 20 },
+        { x: 1500, y: 450, width: 250, height: 20 }
+    );
+    lastPlatformX = 1750;
+    
+    // バリアプラットフォームをクリア
+    barrierPlatforms.length = 0;
+    
+    // 敵と弾をクリア
+    enemies.length = 0;
+    projectiles.length = 0;
+    
+    // 初期敵を再スポーン
+    spawnEnemies();
+    
+    // ゲームオーバー画面を隠す
+    document.getElementById('gameOver').style.display = 'none';
+}
+
+// キー入力にリスタート機能を追加
+document.addEventListener('keydown', (e) => {
+    if (gameState === 'gameover' && (e.key === 'r' || e.key === 'R' || e.key === 'Enter')) {
+        restartGame();
+    }
+});
+
 // ゲームループ
 function gameLoop() {
-    update();
+    if (gameState === 'playing') {
+        update();
+    }
     draw();
     requestAnimationFrame(gameLoop);
 }
